@@ -1,0 +1,23 @@
+{
+  "conclusion": "added_budget_control_only; no model or strategy promotion",
+  "pretrained_MSE": 0.00011456183378922893,
+  "matched_gru_MSE": 9.72307827393332e-05,
+  "pretrained_minus_matched_relative": 0.17824654457795197,
+  "matched_minus_original_gru_relative": -0.013322192631050944,
+  "pretrained_beats_added_control": false,
+  "n": 41,
+  "seeds": [
+    42
+  ],
+  "new_candidate_fits": 1,
+  "hidden": 35,
+  "trainable_parameter_match": "4551 vs 4609 (1.26% fewer); not equal total size or compute",
+  "limitations": [
+    "supplementary control designed after original results",
+    "41 reused post-checkpoint dates and one seed",
+    "CPU timings are separate recorded runs, not a simultaneous matched-hardware benchmark",
+    "exact pretraining corpus cutoff unknown; no before/after memory test or public-text experiment"
+  ],
+  "deployed_model_changed": false,
+  "freeze_sha256": "c505d2cfc7e9dc218ca355181dfe1c210804db3cd06cd357e34bd3ccc28e9c29"
+}

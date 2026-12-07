@@ -1,0 +1,45 @@
+{
+  "kind": "small_gru",
+  "stage": "full",
+  "n": 512,
+  "epochs": 2,
+  "updates": 128,
+  "train_dates": [
+    "2021-12-16",
+    "2023-12-29"
+  ],
+  "train_mean": 0.0003278364115500011,
+  "trainable_parameters": 4551,
+  "frozen_parameters": 0,
+  "total_parameters": 4551,
+  "frozen_hash_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "frozen_hash_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "adapter_initial_hash": "b76a0af7ddab7d139b96067bb3c34ed5f6ee31dfd3af6446edcd4caaefc0275a",
+  "adapter_final_hash": "c16564725bce2b087acf7260a1726dd3a92d5a017988c55b16d48b8b832eaad9",
+  "max_projection_gradient": 0.0,
+  "all_gradients_finite": true,
+  "backbone_gradients_absent": true,
+  "load_seconds": 0.4360205829725601,
+  "training_seconds": 0.2250024169916287,
+  "total_seconds": 0.6794332080171444,
+  "peak_rss_bytes": 357253120,
+  "cpu": true,
+  "sample_access": false,
+  "adapter_sha256": "084cbab2bd9058ce4bef73f7f82bf37cfebc08153398de000c0d93fb0f4b63cc",
+  "source_hashes": {
+    "llm_research.py": "22ea3cfc6e189fa4aacbbc7d0f7f02612fd5a9db480856969a8c95a01445d879",
+    "llm_worker.py": "0442c89687f3508897fdd5527540384484278b1a8c46dcc116db5f9625cf4cfd",
+    "final_model.py": "709d115236a5a90ccffe343aa06fc74aa28fc21f1c74c91742724e1eeb06f9f4",
+    "neural_research.py": "17c347b1ef87aa85fdd78b4e79a751da4f232d16527f4d2ae68487155b40584b"
+  },
+  "control_label": "matched_gru",
+  "hidden": 35,
+  "subprocess_wall_seconds": 1.5133070945739746,
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.11.0",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  }
+}

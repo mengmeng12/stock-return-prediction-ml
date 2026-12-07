@@ -1,0 +1,43 @@
+{
+  "experiment": "cross-ticker replay of the frozen primary optional rule",
+  "status": "registered before any cross-ticker result was computed",
+  "registered_utc": "2026-12-06T02:58:12+00:00",
+  "question": "Does the frozen trend20_vol15 rule's pre-2024 utility advantage over same-cost buy-and-hold on AAPL appear on the other 13 supplied tickers, and how many completed trades do the extra tickers and folds provide?",
+  "motivation": "Assignment: 'More tickers and walk-forward folds give more events'; the primary rule completes only 11 trades in 2024 and 87 across the four AAPL development folds.",
+  "rule": {
+    "function": "strategy_model.positions_for(frame, target_indices, 'trend20_vol15')",
+    "changes": "none; same constants (20-day mean > 0, 15% annual vol target, 0.5% daily vol floor, 0.1 deadband, long/cash, no leverage)",
+    "fitted_parameters": 0
+  },
+  "baseline": "same ticker buy-and-hold with the same 5 bp entry cost (positions_for kind 'buy_hold')",
+  "evaluator": "unchanged evaluate_strategy (completed trades, time in market) and strategy_model.aligned_net (daily net returns); prices truncated at the last scored date of each window",
+  "windows": "the four scoring windows of research_models.folds: 2012-08-21..2014-12-31, 2015-08-21..2017-12-29, 2018-08-21..2020-12-31, 2021-08-23..2023-05-11; no 2024 data are read",
+  "inclusion": "a ticker-window is included only if the ticker has a valid simple return on every scored date and on the 20 rows that feed the first decision; otherwise it is excluded and listed",
+  "metric": "annualized utility 252*mean(r - 2.5 r^2) of daily net returns; primary statistic = rule minus buy-and-hold",
+  "primary_group": "the 13 non-AAPL tickers (the rule was selected on AAPL, so these are cross-sectional replications)",
+  "aggregation": "per window, the daily equal-weight mean of the utility difference across included non-AAPL tickers; equal weight across the four windows; 95% interval from volatility_strategy.equal_fold_ci (20-day paired moving blocks of dates shared by all tickers, 2000 draws, seed 42), which keeps cross-ticker correlation inside each resampled block",
+  "secondary": [
+    "per ticker-window differences and counts of positive ticker-windows",
+    "stocks (GOOG, MA, META, MSFT, NFLX, NVDA, V) versus ETFs (SPY, XLE, XLF, XLK, XLRE, XLV), descriptive",
+    "completed trades per ticker-window and in total",
+    "AAPL rows must reproduce experiments/round1/strategy_folds.csv exactly"
+  ],
+  "reading": {
+    "supports_generality": "equal-window mean difference > 0, positive in at least 3 of 4 windows, and interval lower bound > 0",
+    "contradicts": "equal-window mean difference <= 0",
+    "otherwise": "positive point estimate but generality not established"
+  },
+  "consequences": "none for the submitted CNN, the frozen primary rule, its metric_test or any 2024 result; no parameter of the rule is changed whatever the outcome",
+  "caveats": [
+    "tickers share market shocks, so ticker-windows are not independent events",
+    "the windows reuse the development periods already used to select the rule on AAPL",
+    "the same rule constants were chosen with AAPL in mind"
+  ],
+  "source_hashes": {
+    "strategy_model.py": "20ff6761edd4479a3d4844bac109bc07c086ae0a6e14bf3d7b5cb3b587bfd89f",
+    "evaluate_strategy.py": "0f02fe6fd4bf97f80fe2090d66a751f70c662da679068667ab5d3658f18f7524",
+    "research_models.py": "4c11773d6c7d940ade41e7796aff2422321c933b3905710edfa537f704eb5e20",
+    "volatility_strategy.py": "91c7ea150f2823f6dca7cfa2d51500ecafa08f50f76253bdd381ea5f9a8dcb9b",
+    "final_model.py": "709d115236a5a90ccffe343aa06fc74aa28fc21f1c74c91742724e1eeb06f9f4"
+  }
+}

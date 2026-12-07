@@ -1,0 +1,33 @@
+{
+  "repo": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "d6a5589c239236d22370e2126bbe23d4843c47d9",
+  "retrieved_utc": "2026-12-06T00:55:41.762992+00:00",
+  "source_urls": {
+    "commits": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/commits/d6a5589c239236d22370e2126bbe23d4843c47d9",
+    "revision": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/revision/d6a5589c239236d22370e2126bbe23d4843c47d9?blobs=true"
+  },
+  "commit": {
+    "id": "d6a5589c239236d22370e2126bbe23d4843c47d9",
+    "title": "Upload LlamaForCausalLM",
+    "message": "",
+    "authors": [
+      {
+        "user": "eliebak",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/651e96991b97c9f33d26bde6/-Bqs6qrmz0yCfwtB2e-6q.jpeg"
+      }
+    ],
+    "date": "2024-10-31T00:46:36.000Z"
+  },
+  "weight_file": {
+    "rfilename": "model.safetensors",
+    "blobId": "ed736e4e5f39dd99c5d435bf84c0d8c222839b1b",
+    "size": 269060552,
+    "lfs": {
+      "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "size": 269060552,
+      "pointerSize": 134
+    }
+  },
+  "exact_corpus_cutoff": "unknown",
+  "date_meaning": "Timestamp of the pinned weight-upload commit, used as a conservative checkpoint-existence bound, not the exact corpus cutoff."
+}

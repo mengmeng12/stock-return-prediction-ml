@@ -1,0 +1,57 @@
+{
+  "round": 1,
+  "protocol_sha256": "32603ca4abe4818ab649d275aac9d3dd73faaebe2639e7f43c3b5d23008188f4",
+  "test_status": "2024 already observed in Round 0; all new 2024 evaluations exploratory",
+  "selected_simple": {
+    "name": "historical_mean",
+    "intercept": 0.0013922118589145157,
+    "parameters": 1
+  },
+  "primary_strategy": "trend20_vol15",
+  "primary_objective": "annualized mean daily net-return utility r - 2.5*r^2",
+  "primary_baseline": "buy_hold_with_entry_cost",
+  "risk_aversion": 5,
+  "cost_bps": 5,
+  "final_parameter_fit_end": "2020-12-31",
+  "strategy_trials": 9,
+  "regression_candidates": 14,
+  "rl_seeds": [
+    7,
+    42,
+    123
+  ],
+  "folds": [
+    {
+      "name": "2012-2014",
+      "train_start": "2005-08-22",
+      "train_end": "2011-12-30",
+      "score_start": "2012-08-21",
+      "score_end": "2014-12-31",
+      "gap": 160
+    },
+    {
+      "name": "2015-2017",
+      "train_start": "2005-08-22",
+      "train_end": "2014-12-31",
+      "score_start": "2015-08-21",
+      "score_end": "2017-12-29",
+      "gap": 160
+    },
+    {
+      "name": "2018-2020",
+      "train_start": "2005-08-22",
+      "train_end": "2017-12-29",
+      "score_start": "2018-08-21",
+      "score_end": "2020-12-31",
+      "gap": 160
+    },
+    {
+      "name": "2021-2023",
+      "train_start": "2005-08-22",
+      "train_end": "2020-12-31",
+      "score_start": "2021-08-23",
+      "score_end": "2023-05-11",
+      "gap": 160
+    }
+  ]
+}

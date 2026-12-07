@@ -1,0 +1,224 @@
+{
+  "experiment": "numeric_llm_trainable_budget_control",
+  "status": "registered_before_added_fit_after_original_results",
+  "repo": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "d6a5589c239236d22370e2126bbe23d4843c47d9",
+  "publication_date": "2024-10-31",
+  "pretraining_data_cutoff": "unknown",
+  "weights_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+  "candidates": [
+    "matched_gru"
+  ],
+  "seed": 42,
+  "backbone_random_seed": 42,
+  "adapter_seed": 42,
+  "input": {
+    "shape": [
+      20,
+      6
+    ],
+    "mode": "base",
+    "features": "unchanged final_model.make_features",
+    "scaling": "fixed percent units, no fitted normalization",
+    "target": "assignment decimal simple return, trained in percent units"
+  },
+  "training": {
+    "selection": "last 512 chronological target rows in Data/train/AAPL.csv; fallback smaller suffix only if shared resource gate requires",
+    "dates": [
+      "2021-12-16",
+      "2023-12-29"
+    ],
+    "n": 512,
+    "epochs": 2,
+    "batch_size": 8,
+    "updates": 128,
+    "shuffle": false,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "gradient_clip": 1.0,
+    "loss": "MSE in percent units",
+    "early_stopping": false
+  },
+  "model": {
+    "backbone": "LlamaModel without language-model output head; entire backbone including unused token embeddings frozen",
+    "hidden": 576,
+    "layers": 30,
+    "projection": "Linear(6,576), normal std .02, zero bias",
+    "head": "Linear(576,1), normal std .02, zero bias; uses final time step",
+    "adapter_trainable_parameters": 4609,
+    "identical_adapter_initialization": true,
+    "random_control": "identical architecture initialized with seed42, frozen; same trainable adapter initialization",
+    "gru": "ReturnNet GRU width35, 4551 total/trainable parameters",
+    "compute_warning": "same examples and updates, not equal FLOPs or equal trainable parameter count",
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "attention": "eager",
+    "use_cache": false
+  },
+  "smoke": {
+    "n": 64,
+    "epochs": 1,
+    "training_indices": "first 64 of selected 512 train targets",
+    "checks": [
+      "input-projection gradients finite and nonzero",
+      "all backbone gradients absent",
+      "backbone parameter hash unchanged after updates",
+      "finite outputs and training loss",
+      "CPU device and resource limits"
+    ],
+    "reset": "discard smoke adapter; initialize from same seeds again for full training"
+  },
+  "resources": {
+    "per_candidate_seconds": 600,
+    "per_candidate_peak_bytes": 4294967296,
+    "measurement": "fresh subprocess wall time and sampled RSS; macOS ru_maxrss bytes retained as high-water check",
+    "fallback_sizes": [
+      512,
+      256,
+      128,
+      64
+    ],
+    "rule": "based only on smoke runtime/memory; reduce all three candidates equally before full training and any scoring; if 64 cannot fit stop",
+    "load_memory_error": "stop candidate; do not swap models or change precision after scores",
+    "download": "fixed model files in external Hugging Face cache, not submission ZIP"
+  },
+  "evaluation": {
+    "period": "provided AAPL sample dates strictly after 2024-10-31",
+    "expected_n": 41,
+    "status": "already-observed retrospective data; exploratory, not independent generalization test",
+    "policy": "freeze all trained adapters, source hashes and budget before any new scoring; one committed comparison, no selection afterwards",
+    "metrics": [
+      "MSE",
+      "MAE",
+      "prediction_mean",
+      "prediction_std",
+      "directional_accuracy"
+    ],
+    "baselines": [
+      "zero",
+      "mean of same selected training labels"
+    ],
+    "paired_intervals": {
+      "blocks": [
+        5,
+        10
+      ],
+      "repeats": 2000,
+      "seed": 42,
+      "comparisons": [
+        [
+          "pretrained",
+          "matched_gru"
+        ],
+        [
+          "matched_gru",
+          "small_gru"
+        ],
+        [
+          "matched_gru",
+          "training_mean"
+        ]
+      ]
+    },
+    "decision": "Report all added comparisons; no model promotion, seed/width/epoch search or additional fit regardless of outcome"
+  },
+  "source_snapshots": {
+    "llm_budget_control.py": "ea929ed934ddddecb89e3c74f79eacf3473ec236888510c7c367dad73246220c",
+    "llm_worker.py": "0442c89687f3508897fdd5527540384484278b1a8c46dcc116db5f9625cf4cfd",
+    "llm_research.py": "22ea3cfc6e189fa4aacbbc7d0f7f02612fd5a9db480856969a8c95a01445d879",
+    "run_llm_round.py": "824c78cb6ae4e5d2b8c948d3c08a2df1f888f494359559bdca633b2fdc4f463b",
+    "final_model.py": "709d115236a5a90ccffe343aa06fc74aa28fc21f1c74c91742724e1eeb06f9f4",
+    "neural_research.py": "17c347b1ef87aa85fdd78b4e79a751da4f232d16527f4d2ae68487155b40584b"
+  },
+  "data_train_sha256": "2db621d0ad24f98f5db7a0c9ddc021110b32b8e29bd8de4febc473fea4b303fe",
+  "registered_utc": "2026-12-06T01:19:10.679143+00:00",
+  "original_protocol_sha256": "511ffd36b10ab46d85826592263db550390ac0ba018d440d2e3e7699ca11fd3d",
+  "budget_control": {
+    "hidden": 35,
+    "trainable_parameters": 4551,
+    "target_trainable_parameters": 4609,
+    "relative_parameter_shortfall": 0.012584074636580622,
+    "selection": "nearest integer GRU width by analytic parameter count only; no loss-based search",
+    "matching": "same examples, dates, sequence features, epochs, updates, seed, optimizer and clipping; approximately equal trainable parameters",
+    "not_matched": "total/frozen parameters, FLOPs, wall time, initialization law across architectures",
+    "architecture": "existing ReturnNet GRU; only hidden width changes from 12 to 35; dropout/head initialization unchanged",
+    "fit_count": 1,
+    "seed_selection": false,
+    "tuning": false
+  },
+  "original_evidence": {
+    "experiments/round4b/smoke_random_backbone.log": "591911362295e06b88bf74a5da1dacaee7bf167092746327a0c6e31be99aaf40",
+    "experiments/round4b/paired_intervals.csv": "ce99c992f8c3a62e35c8be47a9c134f8678a62694aa4a81d40a34dd9e97c74ef",
+    "experiments/round4b/full_pretrained.log": "a3328a0401f8c35488ac08d2da22f228d78f288f010d93fe82b827c387701c8c",
+    "experiments/round4b/score_small_gru.log": "0b461bc39167251e508ca164e3335f7cdc4c751e8dbbc610d6116b679cb23511",
+    "experiments/round4b/model_metadata.json": "2362be9b19226f62eb47699ffe1792ad49fa5905ec54d39cd077d06b021abedf",
+    "experiments/round4b/full_random_backbone.log": "63d9f14a39791347d5e865fe8719909c2faa7af7598c93a399ec31e98a23cbfe",
+    "experiments/round4b/predictions.csv": "32b329e40047a586c7e6ed7505d485aa4a9f9c21c0b0bf7632e16b166f2a8615",
+    "experiments/round4b/notebook.ipynb": "c39a884ea78a3b1e03e9377b65ad554ddb02a854e1a788985bc26d667e13f032",
+    "experiments/round4b/metrics.csv": "199982ece84aac05e9a1766f7a8479bc1627f03c9942f1f0b6df86fbe6888f75",
+    "experiments/round4b/training_execution.log": "2ce09a7142f27deb83f36c7950855c671690d94059fd79e03b48baa5603de424",
+    "experiments/round4b/final_verification.log": "3bd917917c959808128213150310c616757373a59cda64cec0ef15796dcd1f54",
+    "experiments/round4b/resource_gate.json": "f9bd3754900bf2e02174235ed9e5c0dcfb4192990df64843825a73670e087a4c",
+    "experiments/round4b/download_verification.json": "dadfc115b9a6364a2bba3906bbb8158568a91363c7ff937e3266a6a8b30a3e32",
+    "experiments/round4b/error_diagnostics.csv": "fe8df3fe4272ccf17d9f517b39efcd70000425c3ceda3ccd8823e291fa41e333",
+    "experiments/round4b/notebook_execution.log": "ace633bf80071be8dd3fba49e44e995383c55520d75e439021576a64f9a5b6f9",
+    "experiments/round4b/final_verification.json": "b720d70f035bdea3edee50c143f6c3b9d906dbfa15e9cc145391ef8d4b165e1e",
+    "experiments/round4b/full_small_gru.log": "a8e0f6093162182b0789e681459cb37b8e1a9aec269b850ebd14e7414be4f147",
+    "experiments/round4b/artifact_verification.json": "4e6c4911e1a019d4996efd9a7c9d1f06f2f4c88aab7e68a59027da8b55dc2912",
+    "experiments/round4b/score_random_backbone.log": "a07d47747450a3103d31f1fbbc7ceb4f1d7b8851ba58640059e820e7476f83ab",
+    "experiments/round4b/protocol.json": "511ffd36b10ab46d85826592263db550390ac0ba018d440d2e3e7699ca11fd3d",
+    "experiments/round4b/decision.json": "f7bef156120b7e64558b021e85c84c5c51b8c5331cdf766eb5bf3afe04b94392",
+    "experiments/round4b/artifact_verification.log": "4e6c4911e1a019d4996efd9a7c9d1f06f2f4c88aab7e68a59027da8b55dc2912",
+    "experiments/round4b/score_pretrained.log": "f60284606b21bee1c50d7508498901e97d2b768b7bcc0cdc98011ed829b2e231",
+    "experiments/round4b/smoke_small_gru.log": "7873ab0dabee218578662ef51ef83dc4a19be4291d8a6027689e7a49ac8732cf",
+    "experiments/round4b/evaluation_manifest.json": "5f4c6e09a549b0d68f66a3c5048f1cd61c378f866a680c3e4d3de489bd14c8a2",
+    "experiments/round4b/smoke_pretrained.log": "45105ef58fbaf709969cdfb5ff87f8377d64d44c28009ebf70ccb3bdb1adcfa7",
+    "experiments/round4b/environment.json": "892492be3d5b5c4064a9567321ef3fc4ab6cad57ed2d051e92a0c180a1c09e9e",
+    "experiments/round4b/download.log": "e963180e740e26c4f363456b3082645de8b5e30dba4a266b4ee28cc49a9a7d1d",
+    "experiments/round4b/model_config.json": "5ede75f619ec546ef29867b3fe62cfec35c039f26c4994ff7e453153e65a544e",
+    "experiments/round4b/freeze_manifest.json": "50d9904d59820cc207efc3c5c42e1035cbc878c799ac7ab08c0c6d9cb8935c3f",
+    "experiments/round4b/evaluation_execution.log": "c9ad536bb8a89bb0481efae7a852106baacf9e77415b4b907a275ae2a5c8b951",
+    "experiments/round4b/smoke/small_gru.npz": "7891ed96d536475f636ce7ff83b4bfd26dc2d3bf909debd609505c922ae2b90b",
+    "experiments/round4b/smoke/pretrained.npz": "7358b5cc46782f57a6a81fa3ed0a4a16d9c1744df112fb83a31e6dfe7ad711cf",
+    "experiments/round4b/smoke/small_gru.json": "6b6a3f314f674da2af6eced4531266ae1af7a5b60b8b363001f39250939cedb6",
+    "experiments/round4b/smoke/random_backbone.npz": "faf58e5ab94bc57569382c1899e7e46646eee651a05f90666722340f5191b63a",
+    "experiments/round4b/smoke/small_gru_training_predictions.csv": "e45653d992bd830089bb32b7190528952091213b9cd799f8cd72f5fb3cb25a94",
+    "experiments/round4b/smoke/pretrained.json": "05120e13a4b02bcad33a8760d0a76ec5c96d973afb1ad39f40c75ee559e58319",
+    "experiments/round4b/smoke/random_backbone_training_predictions.csv": "c7d4c1cbc3667a44f1d115ea3653a8d046d24ba7af18cff8ef4ce75dc9418416",
+    "experiments/round4b/smoke/small_gru_learning_curve.csv": "7fecb0d02938ae1d905fbf148f403e926827c2cd50dbd4ebb20fa181b263d2ca",
+    "experiments/round4b/smoke/pretrained_learning_curve.csv": "0e994c95f203eca24dfb6cb4bb38082ca3264b8ba4d277b0c591f70b2e3b741b",
+    "experiments/round4b/smoke/random_backbone.json": "832d3a9f36cc05f98a34de4d4a89b5b827a65686ed13b23e165b3af6f022ac41",
+    "experiments/round4b/smoke/random_backbone_learning_curve.csv": "53c9da0da3810433b90b104f44adce66e420ce3f7d4540b1e3035539686eb5b0",
+    "experiments/round4b/smoke/pretrained_training_predictions.csv": "66ba56e05d642d72dec1fe2b497d8ebbdeafa772a5a2a79f03cea35f53b68ddc",
+    "experiments/round4b/full/small_gru.npz": "b531aae0db0b4d7f1881e1a4db0d0800be42af58f136563f6d2abb33f3b5a9f5",
+    "experiments/round4b/full/pretrained.npz": "bfc4b353833bd0adb3e05e5b4ca3cbe57cc8a15b62acf680551251f798e33d92",
+    "experiments/round4b/full/small_gru.json": "ba3c8878b28dc39678aaedc50b2400a5772280790ce7885351ce98d7633ceb60",
+    "experiments/round4b/full/random_backbone.npz": "05d87034f02e10f64625c47a09dc307323ec2a4ec243c4ed29ec43fd8ecb66dd",
+    "experiments/round4b/full/small_gru_training_predictions.csv": "9185af186f0d12d5650d5f0a1d03bd855d1c4c85ab1dff1c87b77486b84c49a5",
+    "experiments/round4b/full/pretrained.json": "097444cb88f43b723aa20790097595372ec1bcb776310c89a514e8d143332491",
+    "experiments/round4b/full/random_backbone_training_predictions.csv": "6270ac9783a30fbf1ba1c6f8f3b24e7da66d9b59eb4282bec8e07be3e463bccb",
+    "experiments/round4b/full/small_gru_learning_curve.csv": "b0f0547c3542b27d9fc5ea6f760be4f2ab9a4928609fc7a3be795a651de20bf5",
+    "experiments/round4b/full/pretrained_learning_curve.csv": "18fa577f425e10001845e4861655bd12e9b292b1695f5c069edc829329b14a8e",
+    "experiments/round4b/full/random_backbone.json": "52e7e92afab51b128d120103d6bf0fa3c89819f72b9e530c943721f2e99566c6",
+    "experiments/round4b/full/random_backbone_learning_curve.csv": "22f1e9ba16e068a7f2f9eec0249a61c44f4df639abff4d3d34370ce90317c56a",
+    "experiments/round4b/full/pretrained_training_predictions.csv": "56f4a3720364af61a0cba7ebb0bb0d97fee2500a0dcfb8c8601fc76b9d463d2c",
+    "experiments/round4b/figures/figure_2.png": "0963ec417b4e499d04e85e74cb0cb5e4672258c100df725292fbcc461736f45c",
+    "experiments/round4b/figures/figure_3.png": "08461aa4533f619848b3fb332e0171fc616ffa636988bd7deb1add4937d4309d",
+    "experiments/round4b/figures/figure_1.png": "aea69ec556594b022fb8c92e49ad2356bd7d130e1d210b25dce01427ca12aff7",
+    "experiments/round4b/evaluation/random_backbone_verification.json": "eef8aa7817cf7235a4351b95e1b3defcf20b335f60a6af524c473e44b375ec38",
+    "experiments/round4b/evaluation/small_gru_predictions.csv": "387b17e1fe19944364bebdc6026486c1abf37470f9206cb3bc5fbf0ae347dd43",
+    "experiments/round4b/evaluation/pretrained_verification.json": "b46e2197451160b55f85262329b1df8e10f66fd3c13b8d57b40b3fdb631741a3",
+    "experiments/round4b/evaluation/random_backbone_predictions.csv": "2a3ceac42caa45092b3332f021c29ba0d8b5ab9b83ce83c6ed3bb1e5b34f484a",
+    "experiments/round4b/evaluation/pretrained_predictions.csv": "c2fb9b2eece89340a01315823338b2fee1f2bc26b737cb50c9342ed27de6e983",
+    "experiments/round4b/evaluation/small_gru_verification.json": "381ed73e8e207fb6ea03d5e0475adbc91e86a5329cba192252966d8112c7599e"
+  },
+  "deployment_hashes": {
+    "final_model.py": "709d115236a5a90ccffe343aa06fc74aa28fc21f1c74c91742724e1eeb06f9f4",
+    "final_model.npz": "46a654fcd0ef5ddb32cd909f8d6d06a321f2c1ea1c13cb65bee4aebf56c9e306",
+    "strategy_model.py": "20ff6761edd4479a3d4844bac109bc07c086ae0a6e14bf3d7b5cb3b587bfd89f",
+    "research_config.json": "bf46ffd37d77182164b8305bbeb38f909250453e4429dee5abe0fff12e491c1e",
+    "final_model_research.npz": "cd630adcc55fe031406352e7eb2fae0b72fa77f236445379efe0357e46559e56"
+  }
+}

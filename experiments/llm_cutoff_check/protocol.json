@@ -1,0 +1,65 @@
+{
+  "experiment": "LLM before-versus-after checkpoint comparison (memorization check)",
+  "status": "registered before any new evaluation label was read",
+  "registered_utc": "2026-12-06T02:58:44+00:00",
+  "question": "Is the pretrained SmolLM2 numeric adapter relatively better, against identically built controls, on dates its pretraining corpus could contain than on dates after its checkpoint existed?",
+  "motivation": "Assignment prompt: 'is it much better before its training cutoff than after? That suggests it memorized prices.' The notebook currently records this test as not established.",
+  "arms": {
+    "pretrained": "experiments/round4b/full/pretrained.npz",
+    "random_backbone": "experiments/round4b/full/random_backbone.npz",
+    "small_gru": "experiments/round4b/full/small_gru.npz",
+    "matched_gru": "experiments/llm_budget_control/full/small_gru.npz"
+  },
+  "training": "none; all four adapters are already frozen (trained on the last 512 training targets, 2021-12-16..2023-12-29); no selection of any kind",
+  "windows": {
+    "pre_history": {
+      "role": "primary pre window",
+      "targets": "row 40 (2005-03-02) through the row 41 rows before the first adapter-training target (a 40-row gap)",
+      "why": "certainly inside any plausible corpus period; large sample; never used to train the adapters"
+    },
+    "pre_2024": {
+      "role": "secondary pre window",
+      "targets": "2024-01-02..2024-10-30 (strictly before the checkpoint calendar day 2024-10-31)",
+      "why": "closest market regime to the post window, but it may itself postdate the unknown corpus cutoff"
+    },
+    "post": {
+      "role": "post window",
+      "targets": "2024-11-01..2024-12-31, 41 days",
+      "check": "must reproduce the saved round4b and budget-control predictions exactly"
+    }
+  },
+  "primary_statistic": "D = R_pre - R_post, where R_w = MSE_w(pretrained) / MSE_w(random_backbone). The random backbone has the identical architecture, adapter initialisation, data and updates, so the ratio removes the window's return variance and shared adapter behaviour. Memorization predicts D < 0.",
+  "secondary_statistics": [
+    "the same ratio contrast with small_gru and with matched_gru as the control",
+    "per-window MSE of each arm and of zero / training-mean references"
+  ],
+  "uncertainty": "independent paired moving-block bootstraps within each window (dates resampled jointly for all arms), block 5 primary and 10 sensitivity, 2000 draws, seed 42; percentile 95% interval of D",
+  "reading": {
+    "consistent_with_memorization": "D < 0 with the 95% interval excluding zero for both block lengths in the primary window, and D < 0 in the secondary window",
+    "no_evidence": "interval of D includes zero; report the interval width as the size of effect that cannot be excluded",
+    "opposite": "D > 0 with interval excluding zero (pretrained relatively worse before)"
+  },
+  "prior_expectation": "no difference: the backbone receives learned projections of numeric features, never price text, so memorised price text would have to transfer through a 4,609-parameter adapter trained on 2021-2023",
+  "consequences": "exploratory; does not change the submitted CNN, any LLM conclusion already recorded, or any model choice",
+  "caveats": [
+    "2024 is the already-observed test year; the pre_2024 window adds new 2024 scoring for notebook-only LLM arms",
+    "only 41 post dates, so power is low",
+    "the exact corpus cutoff is unknown",
+    "the long pre window differs in regime; the ratio controls level but not every regime interaction",
+    "the adapters were trained on 2021-2023, so pre_history scoring extrapolates backward in time for all arms equally"
+  ],
+  "runtime": "CPU, offline (socket connections denied), backbone loaded from the local cache with local_files_only=True",
+  "source_hashes": {
+    "llm_research.py": "22ea3cfc6e189fa4aacbbc7d0f7f02612fd5a9db480856969a8c95a01445d879",
+    "final_model.py": "709d115236a5a90ccffe343aa06fc74aa28fc21f1c74c91742724e1eeb06f9f4",
+    "neural_research.py": "17c347b1ef87aa85fdd78b4e79a751da4f232d16527f4d2ae68487155b40584b",
+    "llm_budget_control.py": "e3b5697681e1881557f50848d56a740a42d2be4dd0a4ad03e6db3b8c311c7fe7",
+    "experiments/round4b/protocol.json": "511ffd36b10ab46d85826592263db550390ac0ba018d440d2e3e7699ca11fd3d",
+    "experiments/round4b/model_config.json": "5ede75f619ec546ef29867b3fe62cfec35c039f26c4994ff7e453153e65a544e",
+    "experiments/round4b/full/pretrained.npz": "bfc4b353833bd0adb3e05e5b4ca3cbe57cc8a15b62acf680551251f798e33d92",
+    "experiments/round4b/full/random_backbone.npz": "05d87034f02e10f64625c47a09dc307323ec2a4ec243c4ed29ec43fd8ecb66dd",
+    "experiments/round4b/full/small_gru.npz": "b531aae0db0b4d7f1881e1a4db0d0800be42af58f136563f6d2abb33f3b5a9f5",
+    "experiments/llm_budget_control/full/small_gru.npz": "084cbab2bd9058ce4bef73f7f82bf37cfebc08153398de000c0d93fb0f4b63cc",
+    "experiments/llm_budget_control/protocol.json": "7abdfb4df125db3fe08749ee99e27a5907d6a9aed0ef6ff2fa71ddc92874d0d2"
+  }
+}

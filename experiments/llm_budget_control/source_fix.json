@@ -1,0 +1,9 @@
+{
+  "reason": "Initial score stopped before writing results: raw-vs-CSV target differences <=9.63e-17 failed exact equality despite identical dates. After tolerance check, use historical CSV target representation for all paired losses. No training or model change.",
+  "corrected_utc": "2026-12-06T01:20:00.859798+00:00",
+  "original_source_sha256": "ea929ed934ddddecb89e3c74f79eacf3473ec236888510c7c367dad73246220c",
+  "corrected_source_sha256": "e3b5697681e1881557f50848d56a740a42d2be4dd0a4ad03e6db3b8c311c7fe7",
+  "original_source_copy": "experiments/llm_budget_control/source_before_alignment_fix.py",
+  "results_existed_before_fix": false,
+  "extra_training_fits": 0
+}

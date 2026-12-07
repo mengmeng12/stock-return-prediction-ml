@@ -1,0 +1,23 @@
+{
+  "frozen_utc": "2026-12-06T01:19:23.353685+00:00",
+  "evaluation_started": false,
+  "files": {
+    "llm_budget_control.py": "ea929ed934ddddecb89e3c74f79eacf3473ec236888510c7c367dad73246220c",
+    "llm_worker.py": "0442c89687f3508897fdd5527540384484278b1a8c46dcc116db5f9625cf4cfd",
+    "llm_research.py": "22ea3cfc6e189fa4aacbbc7d0f7f02612fd5a9db480856969a8c95a01445d879",
+    "run_llm_round.py": "824c78cb6ae4e5d2b8c948d3c08a2df1f888f494359559bdca633b2fdc4f463b",
+    "final_model.py": "709d115236a5a90ccffe343aa06fc74aa28fc21f1c74c91742724e1eeb06f9f4",
+    "neural_research.py": "17c347b1ef87aa85fdd78b4e79a751da4f232d16527f4d2ae68487155b40584b",
+    "experiments/llm_budget_control/protocol.json": "7abdfb4df125db3fe08749ee99e27a5907d6a9aed0ef6ff2fa71ddc92874d0d2",
+    "experiments/llm_budget_control/training_record.json": "861ac817cc4adc20ef92bc5a1124bfe14d4e2bad9b2139b8abeed4b3593f8068",
+    "Data/train/AAPL.csv": "2db621d0ad24f98f5db7a0c9ddc021110b32b8e29bd8de4febc473fea4b303fe",
+    "experiments/llm_budget_control/full/small_gru.json": "2f09a2fb10f335a6f27238e697af7ac4339f6ca5d3e320538c081731a24eaeb0",
+    "experiments/llm_budget_control/full/small_gru.npz": "084cbab2bd9058ce4bef73f7f82bf37cfebc08153398de000c0d93fb0f4b63cc",
+    "experiments/llm_budget_control/full/small_gru_learning_curve.csv": "410bb19b542d1f3b3a86db70ba9023a569f62faeab614993d3a2caa7ffee251e",
+    "experiments/llm_budget_control/full/small_gru_training_predictions.csv": "a6487f8c4358dcf331e1e1af090f1c2c92a2b83155495eaa3b9f21e45c6b73ff"
+  },
+  "fit_count": 1,
+  "candidates": [
+    "matched_gru"
+  ]
+}

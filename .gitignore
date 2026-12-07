@@ -1,0 +1,10 @@
+# Course-provided files: not redistributed
+Data/
+evaluate_strategy.py
+submission_summary.py
+
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/

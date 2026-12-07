@@ -1,0 +1,5 @@
+model,record_scope,trainable_parameters,frozen_parameters,total_parameters,n,updates,training_seconds,subprocess_wall_seconds,peak_rss_bytes
+pretrained,original measured run,4609,134515008,134519617,512,128,31.789248292014236,41.42601924997871,1412202496
+random_backbone,original measured run,4609,134515008,134519617,512,128,31.742387542006327,41.5475862089952,1405714432
+small_gru,original measured run,733,0,733,512,128,0.16291845799423754,1.521066791989142,352583680
+matched_gru,new control,4551,0,4551,512,128,0.2250024169916287,1.5133070945739746,357253120

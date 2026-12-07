@@ -1,0 +1,39 @@
+{
+  "pretrained": {
+    "seconds": 36.61,
+    "post_reproduced": true
+  },
+  "random_backbone": {
+    "seconds": 41.38,
+    "post_reproduced": true
+  },
+  "small_gru": {
+    "seconds": 0.11,
+    "post_reproduced": true
+  },
+  "matched_gru": {
+    "seconds": 0.12,
+    "post_reproduced": true
+  },
+  "windows": {
+    "pre_history": [
+      "2005-03-02",
+      "2021-10-19",
+      4189
+    ],
+    "pre_2024": [
+      "2024-01-02",
+      "2024-10-30",
+      210
+    ],
+    "post": [
+      "2024-11-01",
+      "2024-12-31",
+      41
+    ]
+  },
+  "predictions_sha256": "1537a310ae0fa93168af41be9440bfe9a10d6b70c1eda8d26caff284c388370f",
+  "protocol_sha256": "408cea3d214d7ce7193a8006bcadb25cc748422fed11085e2de057d9cef7462d",
+  "offline": true,
+  "predictions_npz_sha256": "7408737399d38698855080ac9d03eb270f797bed5933416a284bda4f7730e38d"
+}
